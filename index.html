@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nitro Payout Story</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--card:#fff;--line:#e4e1d8;--me:#2f6f5e;--them:#9a5b1f;--ph:#f1eee6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161614;--fg:#ecebe6;--muted:#9b9a94;--card:#1f1f1c;--line:#34332f;--me:#6cc2a8;--them:#e0a466;--ph:#26251f}}
+:root[data-theme=dark]{--bg:#161614;--fg:#ecebe6;--muted:#9b9a94;--card:#1f1f1c;--line:#34332f;--me:#6cc2a8;--them:#e0a466;--ph:#26251f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 12px}
+h2{font-size:20px;margin:40px 0 8px}
+h3{font-size:16px;margin:0 0 2px}
+.tldr{margin:0 0 8px} .tldr b{display:inline-block;font-size:12px;letter-spacing:.06em;background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:20px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.facts b{display:block;font-size:20px} .facts span{color:var(--muted);font-size:13px}
+ol.timeline{list-style:none;padding:0;margin:12px 0 0;border-left:2px solid var(--line)}
+.step{position:relative;padding:0 0 16px 20px}
+.step::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--me)}
+.step.them::before{background:var(--them)}
+.date{font-size:13px;font-weight:600;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card p{margin:0;color:var(--muted)}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--me);font-size:14px}
+.them summary{color:var(--them)}
+details.more>:not(summary){margin-top:10px}
+.card details.more p{color:var(--fg)}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--ph);padding:12px;border-radius:8px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.note{font-size:13px;color:var(--muted)}
+.shot{margin:10px 0 0} .shot img{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.shot .ph{display:none} .shot.missing .ph{display:block;background:var(--ph);border:2px dashed var(--line);border-radius:8px;padding:24px 12px;text-align:center;color:var(--muted);font-size:14px}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+ul.view{padding-left:20px} ul.view li{margin-bottom:8px}
+</style></head>
+<body><main>
+<h1>Passed Mubite's $100K Nitro, made $11k, got $0</h1>
+<p class="tldr"><b>TL;DR</b> My bot passed the challenge and made $11,059 on the funded account in 18 days. Mubite first deferred the $2,000 payout and kept the account, then failed it after I openly answered their questions. No payout, no refund.</p>
+<div class="facts">
+<div><b>$11,059</b><span>funded profit</span></div>
+<div><b>$2,000</b><span>payout requested</span></div>
+<div><b>$0</b><span>paid, no refund</span></div>
+<div><b>11× top 1%</b><span>Mubite certificates</span></div>
+</div>
+
+<section><h2>What happened</h2>
+<p class="tldr">4 Nov bought, 8 Nov passed, 26 Nov asked for $2,000, 29 Nov deferred, 2 Dec failed, 3 Dec appeal rejected.</p>
+<ol class="timeline">
+<li class="step me"><div class="date">4 Nov</div>
+<div class="card"><h3>Bought the Nitro $100K challenge</h3><p>Connected my own bot, which had been trading my Bybit demo accounts since late October.</p></div></li>
+<li class="step me"><div class="date">8 Nov</div>
+<div class="card"><h3>Passed the evaluation in 4 days</h3><p>Moved to the funded stage.</p><details class="more"><summary>Screenshots</summary><figure class="shot"><img src="img/02_evaluation_passed.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/02_evaluation_passed.png</code></div><figcaption>Evaluation passed and challenge completed</figcaption></figure></details></div></li>
+<li class="step me"><div class="date">9–26 Nov</div>
+<div class="card"><h3>Funded: +$11,059 in 18 days</h3><p>Besides the strategy, two routines closed and reopened positions to book profit or loss on a different day.</p><details class="more"><summary>More</summary><p>On 11 days the bot closed part of some profitable positions at 23:45–23:55 UTC and reopened them straight away; on 4 days I ran a script that did the same with losing positions. Positions did not change, the routines cost about $247 in fees. I added them so the payout conditions (profitable days and the Funded Score) would be met.</p><figure class="shot"><img src="img/10_daily_pnl_calendar.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/10_daily_pnl_calendar.png</code></div><figcaption>Daily realized P&amp;L from my bot's own dashboard, November (counted slightly differently from Bybit's closed P&amp;L)</figcaption></figure><figure class="shot"><img src="img/09_trading_analytics.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/09_trading_analytics.png</code></div><figcaption>Mubite trading analytics</figcaption></figure><figure class="shot"><img src="img/03_dashboard_funded_score_passing.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/03_dashboard_funded_score_passing.png</code></div><figcaption>Funded Score 19.1% (limit 20%), balance $111,058.65</figcaption></figure></details></div></li>
+<li class="step them"><div class="date">26 Nov</div>
+<div class="card"><h3>$2,000 payout requested, put on hold</h3><p>Mubite asked me to prove the bot is my own work.</p><details class="mail"><summary>Mubite email</summary><pre>Hi Denis,
+Your payout request of $2,000 on your $100K Nitro simulated funded account is on hold.
+The account is traded by an automated system. Our rules allow only bots that the trader developed, and they require the trader to provide sufficient evidence of this at the payout stage. 
+These rules are part of the Terms and Conditions you accepted (Sections 13.1 and 18.1, together with the FAQ &quot;Can I use trading bots?&quot;).
+To continue, we need to see the bot&#x27;s source code on GitHub. Please send us, within 7 days of this email:
+
+1. Access to the repository. Invite as a read-only to your repository, send links or screenshots of the code sections listed in point 2, together with the commit history.
+2. The code sections that drive the trading:
+   * how the bot selects the long and short positions,
+   * how it sizes them,
+   * the daily rebalance and the partial closes it makes shortly after 00:00 UTC,
+   * how it places orders through the Bybit API.
+3. The commit history with dates, showing that the bot was developed by you before you started this challenge on 4 November 2026.
+4. How the bot is connected: which Bybit API key it uses and where it runs (server or hosting provider).
+5. A written confirmation that the bot is not bought, rented, copied or shared, and that no other person runs it on a Mubite account.
+
+We use this material only for this review and do not share it.
+If we do not receive it within 7 days, or if it does not show that the bot is your own work, we will not be able to approve this payout, and the account will remain paused until the review is complete.
+Once we have your reply, we will finish the review and inform you of the outcome.
+Best regards,
+Mubite Risk Team</pre></details></div></li>
+<li class="step me"><div class="date">27–28 Nov</div>
+<div class="card"><h3>Sent code screenshots and disclosed everything</h3><p>Including both routines and every manual action. I now regret sending the code.</p><details class="mail"><summary>My reply (strategy details shortened)</summary><pre>Hi Mubite Risk Team,
+
+Thank you for the review. My answers follow your numbering. Attached are screenshots 01–09 and the text file 08b. Times in the screenshots are UTC+3; times in this letter are UTC.
+
+1. Code access.
+The strategy is my main intellectual property, so I would prefer not to share the full repository. Screenshots of the code sections you listed are attached. I am also happy to join a video call and show everything live: the full code, the project&#x27;s file system, the server, and my development sessions with Claude Code and Codex. Please suggest a time that suits you.
+
+2. Code sections.
+
+Selection (01). [Strategy details shortened for this page.]
+
+Sizing and daily rebalance (02, 03). [Strategy details shortened for this page.]
+
+End-of-day realization (04a, 04b). Since 8 November 2026, between 23:45 and 23:55 UTC the bot may close some profitable positions, fully or partly, and immediately reopen the same quantity, realizing part of the open profit. It did so on 11 days from 10 November: usually one to three positions, 19 on 11 November and 18 on 24 November. The positions themselves do not change. When the payout conditions are met, the bot closes all positions and stays flat while I request the payout; this happened on 26 November at 00:52 UTC.
+
+Protective stop. If equity falls about 2% below the equity at 00:00 UTC, the bot closes all positions and re-enters the book after the next 00:00 UTC. This happened once, on 22 November at 15:02 UTC, with re-entry on 23 November.
+
+Manual and scheduled operations.
+- Gross exposure. I set the bot&#x27;s gross exposure myself through its configuration. Between 4 and 26 November 2026 it changed about 30 times, within 0.2–2.0. A change scales the whole book proportionally, so a reduction partially closes all positions. Some reductions ran automatically from rules I had set in advance: a scheduled step-down at 00:45 UTC on 15 and 18–22 November, and returns to a lower gross at thresholds I had chosen (an equity level or the remaining distance to the protective stop).
+- On 14, 15, 17 and 23 November I manually triggered the bot&#x27;s realize_losses routine (its call is visible in 04a), which closed and immediately reopened losing positions.
+- On 22 November I manually added to two positions the bot already held, with a separate script: EVAAUSDT (market buys at 06:40, 06:42 and 14:52 UTC) and PIEVERSEUSDT (bought at 13:00 UTC, sold back at 14:32 UTC). The EVAAUSDT addition was closed with the rest of the book by the protective stop at 15:02 UTC.
+- On 4 November at 10:53 UTC I ran a one-time test that closed and reopened one position (BTWUSDT) to check how the platform records such a trade.
+- On 4 November I started the bot during the day, so the first book was entered between about 10:45 and 12:00 UTC rather than at 00:00 UTC. On 8 November at 10:55 UTC the bot closed all positions on reaching the evaluation profit target; I started it on the funded phase the same day, and that book was entered between about 11:50 and 12:20 UTC.
+
+Order placement (05a, 05b). Market IOC orders through the Bybit V5 API (/v5/order/create), HMAC-SHA256 signed, each with a unique orderLinkId saved before sending so that an order is never duplicated after a network error.
+
+3. Development history.
+I used git for the research framework and an earlier bot from August 2026 (06); the Bybit API client shown in 05b has been in that history since commit 6de7fe6 of 30 August 2026. I did not keep the strategy modules under version control. I worked on them alone, locally, together with AI coding sessions, and committing never became a habit for this part. As a result, git history does not cover the strategy itself, so I am offering other dated evidence instead:
+- the same code has traded a separate Bybit demo account since 29 October 2026, six days before the challenge, and is still trading there (08). That account runs the version built on 28 October: it has adjustment (a) but not adjustment (b), which I added on 29–30 October, and not the end-of-day realization;
+- an earlier version of it (the same rule and executor, before the Binance spot adjustments) traded another demo sub-account from 22 October 2026. I have since deleted that sub-account, so I am attaching an excerpt of the bot&#x27;s own trade log with the Bybit order IDs (08b);
+- the file creation dates (07): the strategy rule and its first deployment on 21 October 2026, the module with the Binance spot adjustments on 28 October 2026. Some files show later dates because they were rewritten as new files (their creation time equals their last-modified time), for example the executor (19 November), although it has been placing orders on the demo accounts since 22 October;
+- my dated Claude Code and Codex development sessions since October 2026, which I am ready to open live on the call;
+- also available on the call: the git reflog entry showing the branch for this bot created on 21 October 2026, and the Docker image of the demo bot built on 28 October 2026.
+
+4. Connection.
+The bot uses the API key [API key name and ID redacted], created on 4 November 2026; its permissions are shown in screenshot 09. The key is not bound to an IP address. The bot runs in Docker on my own VPS at [hosting provider].
+
+5. Confirmation.
+I confirm that I designed and developed this bot myself, with AI coding assistants. It is not bought, rented, copied or shared with anyone. No other person runs it on a Mubite account. I also run it on my own account at one other prop firm and on my own Bybit demo account; nobody else has access to the code or to these accounts.
+
+Best regards,
+Denis Lukianov</pre></details></div></li>
+<li class="step them"><div class="date">29 Nov</div>
+<div class="card"><h3>Payout deferred, account kept funded</h3><p>Mubite ignored the routines' trades and said the payout would be processed once the score passed without them. Continuing the routines "may be treated as manipulation".</p><details class="mail"><summary>Mubite email</summary><pre>Hi Denis,
+
+Thank you for your reply and the material.
+
+This payout. Your end-of-day close-and-reopen trades and the realize_losses runs do not change your positions. They only change when profit and loss are recorded, so we disregard them. Without them, your profit is too concentrated to meet the Funded Score, so this withdrawal is deferred under clause 18.6.2.
+
+What happens next. Your account stays funded and your payout remains open: you can request again at any time. Every request is reviewed by our risk team on your whole payout cycle, with these trades disregarded. Once your result meets the Funded Score on that basis, we will process it. Switching both routines off will get you there fastest. Continuing them may be treated as manipulation of the Challenge parameters under clause 13.7.7.
+
+Bot ownership. Before any payout we will hold the video call you offered. Please send us two or three times that suit you.
+
+Best regards,
+
+Mubite Risk Team
+https://mubite.com/en</pre></details></div></li>
+<li class="step me"><div class="date">29 Nov</div>
+<div class="card"><h3>Switched both routines off the same day</h3><p>And sent a day-by-day P&amp;L comparison with an explanation of why I had added them.</p><details class="more"><summary>More</summary>
+<table>
+<thead><tr><th></th><th>As recorded</th><th>Routines removed</th><th>Never closed</th></tr></thead>
+<tbody>
+<tr><td>Total profit</td><td>$11,059</td><td>$10,533</td><td>$11,306</td></tr>
+<tr><td>Best day</td><td>$3,459</td><td>$3,459</td><td>$2,842</td></tr>
+<tr><td>Sum of profitable days</td><td>$18,142</td><td>$17,103</td><td>$14,930</td></tr>
+<tr><td>Funded Score (limit 20%)</td><td>19.1%</td><td>20.2%</td><td>19.0%</td></tr>
+</tbody></table>
+<p class="note">Payout cycle 9–26 Nov, recomputed from the Bybit API to the cent.</p></details><details class="mail"><summary>My email</summary><pre>Subject: Re: Payout review – $100K Nitro funded account
+
+Hi Mubite Risk Team,
+
+Thank you for the clear explanation. I understand that the end-of-day close-and-reopen trades and the realize_losses runs are disregarded. Both routines are now switched off on this account and I will not use them again here. The account currently has no open positions.
+
+For context: I added these routines to make sure the payout conditions (profitable days and the Funded Score) would be met. They did not change the size or direction of my positions. On basis C below, with all profitable days counted, the conditions are met without them as well (9 days of at least 0.5%, Funded Score 19.0% against 19.1% recorded), and the profit would have been about 250 USD higher, since the routines only added fees.
+
+I checked the payout cycle (9–26 November, UTC days) against the Bybit API data and would be grateful if you could compare it with your calculation. The table shows daily closed P&amp;L in USD on three bases:
+- A: Bybit closedPnl as recorded (this matches the 19.1% shown on my dashboard).
+- B: A with the close-and-reopen rows removed.
+- C: the close-and-reopen trades disregarded and the positions treated as never closed: all executions replayed without both legs of each close-and-reopen trade, with average entry price, fees and funding, the same way Bybit computes closedPnl. Applied to all trades, this method reproduces Bybit&#x27;s closedPnl to the cent every day.
+
+```
+Date      A: as recorded   B: rows removed   C: never closed
+09.11           +25.68            +25.68            +25.68
+10.11          +556.53            -24.24            -24.24
+11.11          +524.54           -114.25           +197.50
+12.11        -1,493.59         -1,493.59         -1,007.93
+13.11          +518.57            +43.76            +76.79
+14.11          +587.77         +2,240.12         +2,019.63
+15.11          +547.92         +2,321.29         +1,781.21
+16.11          +660.97           +545.42           +489.69
+17.11          +819.03         +1,651.28         +1,211.76
+18.11        +1,014.64           +933.99           +691.22
+19.11        +1,262.07         +1,167.37           +948.88
+20.11        +1,564.23         +1,451.72         +1,247.74
+21.11        +1,939.61         +1,821.83         +1,634.21
+22.11        +3,459.01         +3,459.01         +2,842.29
+23.11        -1,923.02         -1,271.38         -1,271.38
+24.11        +3,225.16             +4.98            -21.70
+25.11        -3,666.39         -3,666.39         -1,299.32
+26.11        +1,436.40         +1,436.40         +1,763.77
+
+Total               +11,059.12    +10,532.99    +11,305.80
+Best day             +3,459.01     +3,459.01     +2,842.29
+Profitable days      +18,142.13    +17,102.84    +14,930.37
+Days &gt;= 0.5% only    +18,116.45    +17,028.42    +14,140.71
+Days &gt;= 0.5% (count)         14            10             9
+Funded Score (all profitable days)   19.1%   20.2%   19.0%
+Funded Score (days &gt;= 0.5% only)     19.1%   20.3%   20.1%
+```
+
+Basis B drops about 530 USD of profit the account actually realized (A minus B): after a close-and-reopen the entry price resets, so that profit is not recorded again when the positions are finally closed. Basis C keeps it and also leaves out the roughly 250 USD of fees the removed trades cost, so its total is about 250 USD above the actual change in the account (which equals A).
+
+Could you please tell me:
+1. Which basis you used, and whether profitable days below 0.5% count towards the total?
+2. Can I request the payout now, or do I need to take any action first (for example trade further until the Funded Score is met on your basis)? If more trading is needed, please let me know roughly what result would be enough.
+
+For the video call, I am available at any time within these windows:
+- Monday, 30 November: 09:00–11:00 or 15:00–16:30 CET (08:00–10:00 or 14:00–15:30 UTC)
+- Tuesday, 1 December: 09:00–11:00 or 15:00–16:30 CET (08:00–10:00 or 14:00–15:30 UTC)
+- Wednesday, 2 December: 16:30–17:30 CET (15:30–16:30 UTC)
+
+Please let me know which time suits you and how you would like to connect.
+
+Best regards,
+Denis Lukianov</pre></details></div></li>
+<li class="step me"><div class="date">1–2 Dec</div>
+<div class="card"><h3>Follow-up</h3><p>Support apologised for the delay and promised an answer the next day.</p><details class="more"><summary>Screenshots</summary><figure class="shot"><img src="img/05_discord_chat.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/05_discord_chat.png</code></div><figcaption>Discord support chat</figcaption></figure></details><details class="mail"><summary>Follow-up email and chat</summary><pre>EMAIL 01.12 (final draft; check against Sent folder):
+Subject: Re: Payout review – $100K Nitro funded account
+
+Hi Mubite Risk Team,
+
+I am following up on my email of 29 November about the payout review. The account remains without open positions, and the bot stays stopped until I hear from you.
+
+Is there anything I can provide or do to help complete the review faster? For example, I can send the full Bybit trade and closed P&amp;L export for the cycle as a file, give you read-only access to the account data, or answer any questions in writing before the call.
+
+For the video call, I am still available on Wednesday, 2 December, 16:30–17:30 CET (15:30–16:30 UTC). If that does not suit you, please suggest a time and I will do my best to make it.
+
+Best regards,
+Denis Lukianov
+
+DISCORD SUPPORT CHAT 02.12:
+10:39 me: asked whether replies of 29.11 and 01.12 reached the Risk Team, anything to speed up; account flat, bot stopped.
+10:40 Mubite support: &quot;Kindly wait, @Admin will update you here. It takes time on cases that are in risk department. Official reply will be on email...&quot;
+10:42 me: &quot;Thank you! I&#x27;ll wait for the update here and for the official reply by email&quot;
+17:03 Mubite admin (admin): &quot;We are sorry for the delay. Thorough reviews like your can little bit more time. We are deeply sorry. i will push my team to processs it as fast as possible.&quot;
+later: Mubite admin: &quot;AS per now the team is evaluating the sumbitted materials, I believe you will have an answer from them by tomorrow.&quot;</pre></details></div></li>
+<li class="step them"><div class="date">2 Dec</div>
+<div class="card"><h3>Account failed, payout rejected, no refund</h3><p>The basis: my own explanation from 29 November of why the routines existed.</p><details class="more"><summary>Screenshots</summary><figure class="shot"><img src="img/06_dashboard_still_active.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/06_dashboard_still_active.png</code></div><figcaption>Next morning the dashboard still showed the account as funded</figcaption></figure></details><details class="mail"><summary>Mubite email</summary><pre>Thank you for your emails of 29 November and 1 December.
+
+We have reviewed your $100K Nitro account [account ID] again. The account will be failed and the $2,000 payout request will be rejected.
+
+Why
+In your email of 29 November you wrote: &quot;I added these routines to make sure the payout conditions (profitable days and the Funded Score) would be met.&quot; These routines are the end-of-day close-and-reopen trades (23:45–23:55 UTC on 11 days between 10 and 24 November) and the realize_losses runs (14, 15, 17 and 23 November). They did not change your market exposure. As you confirm, their purpose was to change how profit was recorded on each day so that the payout conditions would be met.
+
+Section 13.7.7 of the Terms and Conditions treats any action intended to alter, bypass or manipulate the Challenge parameters as a material breach, subject to immediate account termination. Section 18.6.2 allows us to refuse a withdrawal where the profit profile reflects trading behaviour that deviates from risk-managed market practice.
+
+When we wrote to you on 29 November, we had only the trading pattern. Your written confirmation of the purpose is new, and it is the basis of this decision.
+
+Effect of this decision
+In accordance with Section 19.2, no refund is payable for this account.
+You are welcome to continue trading with Mubite on a new account. As you trade with an automated system, we first need to confirm on a video call that the bot is your own work. Without this call, no payout can be approved on a bot-traded account. We offer Monday 7 December 2026 at 14:00 UTC (15:00 CET). Please be ready to:
+- make a small change to the bot&#x27;s code that we ask for and run it live,
+- give us read-only API access to the Bybit demo account the bot has traded since 29 October 2026,
+- show your Claude Code and Codex session history from October 2026,
+- walk us through the code sections we choose.
+Please confirm the time. We will send the meeting link.
+Any further close-and-reopen trades, deliberate realisation of losses, or similar steps to shape daily results will lead to the closure of all your accounts under Sections 13.4 and 13.5.
+
+Your right to review
+Under Section 13.3.2 you may request a review by replying to this email with the grounds for your appeal.
+
+Best regards,
+Mubite Risk Team</pre></details></div></li>
+<li class="step me"><div class="date">2 Dec</div>
+<div class="card"><h3>Appealed</h3><p>13.7.7 lists tampering with the account, not trades; 18.6.1 says concentration does not fail an account.</p><details class="mail"><summary>My appeal</summary><pre>Subject: Re: Payout review – $100K Nitro account [account ID] – request for review (Section 13.3.2)
+
+Hi Mubite Risk Team,
+
+Thank you for your decision. Under Section 13.3.2 I request a review, on the following grounds.
+
+1. Section 13.7.7 does not cover these trades. Section 13.7 lists actions that tamper with the Bybit account itself: requesting extra demo capital, editing the USDT balance, changing the API key, trading spot or prohibited instruments, mixing spot and margin. Section 13.7.7 extends this to similar actions that alter the Challenge parameters, the demo balance or the trading environment. The end-of-day trades were ordinary market orders at market prices, through the same API key, on permitted USDT perpetuals. They paid real fees and slippage (about $247 in total), and they changed no parameter, balance setting or environment setting. I am not aware of any rule in the Terms that prohibits closing and reopening a position.
+
+2. The Terms already set the consequence of a concentrated profit profile. Section 18.6.1 says it &quot;does not result in account breach or termination; it only affects withdrawal eligibility&quot;. Section 18.6.2 allows you to approve, defer, limit or adjust a withdrawal. Neither provides for failing the account. Your email of 29 November applied exactly this: you disregarded these trades, deferred the payout, kept the account funded, and warned that continuing the routines might be treated as manipulation.
+
+3. I followed that instruction immediately. I switched both routines off the same day, and the bot has been stopped with no trades since. My sentence of 29 November answered your question about why the routines existed; it was an open disclosure, not a new trade. The trades are the same ones you had already reviewed when you decided to keep the account funded.
+
+4. Requested outcome: restore the account as funded, with the close-and-reopen and realize_losses trades disregarded, as in your decision of 29 November. I will request a payout only once the Funded Score passes on that basis. Alternatively, please apply Section 18.6.2 and adjust the payout amount rather than fail the account.
+
+I confirm the video call on Monday 7 December at 14:00 UTC and will be ready for the points you listed. I would also be glad to discuss this review on the call.
+
+Best regards,
+Denis Lukianov</pre></details></div></li>
+<li class="step them"><div class="date">3 Dec</div>
+<div class="card"><h3>Appeal rejected, "decision is final"</h3><p>New grounds: 13.2 and 18.3(d). Invited me to buy a new account. Three minutes later an automated notice cited only 13.7.7 and 18.3(d) and offered to "look at your case again".</p><details class="more"><summary>Screenshots</summary><figure class="shot"><img src="img/08_payout_rejected.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/08_payout_rejected.png</code></div><figcaption>Payout history: Rejected, $0 disbursed</figcaption></figure></details><details class="mail"><summary>Mubite email</summary><pre>Hi Denis,
+
+Thank you for your email of 2 December. We have completed the review you requested under Section 13.3.2. After considering each of your points, our decision is final: account [account ID] is failed and the $2,000 payout request is rejected.
+
+Basis of the decision
+In your email of 29 November you confirmed: &quot;I added these routines to make sure the payout conditions (profitable days and the Funded Score) would be met.&quot; The close-and-reopen trades and realize_losses runs did not change your market exposure. Their purpose was to change how profit and loss were recorded on individual days, and your own figures show the effect: profit on strong days was reduced, and profit was booked on weak days.
+
+This falls under Section 13.7.7 (actions intended to manipulate the Challenge parameters), Section 18.3(d) (breach of the trading objectives in the Challenge Specifications, which include the payout conditions) and Section 13.2.
+
+Your points
+Section 13.7.7 is not limited to balance or API changes. It covers any action intended to manipulate the Challenge parameters, and the decision also rests on Sections 13.2 and 18.3(d). Sections 18.6.1 and 18.6.2 deal with profit concentration. This decision is based on trades placed deliberately to shape how the payout conditions were measured, not on concentration. On 29 November we had only the trading pattern. Your written statement of the purpose was new information, and it is the basis of this decision. We appreciate that you shared it openly and switched the routines off straight away.
+
+Next steps
+In accordance with Section 19.2, no refund is payable for this account.
+You are welcome to purchase a new account with us and continue trading with your own bot. The bot must trade on its own strategy, with no routines or manual actions intended to influence how profitable days, the Funded Score or other payout conditions are recorded. Any such activity on future accounts will lead to the closure of all your accounts under Sections 13.4 and 13.5.
+Thank you for confirming the video call on Monday, 7 December at 14:00 UTC. This call is required before any payout can be approved on a bot-traded account, and we will send you the meeting link beforehand.
+This concludes the review under Section 13.3.2.
+
+Best regards,
+Mubite Risk Team</pre></details><details class="mail"><summary>Automated termination notice</summary><pre>From: Mubite Support &lt;no-reply@mubite.com&gt;
+Date: Thu, 3 Dec 2026 13:20 UTC (3 minutes after the final appeal decision)
+Subject: Your challenge has been terminated
+
+Dear kakawka05,
+
+Your Mubite trading challenge has been terminated. The decision was made after a review of your account under our terms of service and challenge rules.
+
+Reason for termination
+
+Account [account ID] has been closed because the end-of-day close-and-reopen trades and realize_losses runs changed how daily profit was recorded for the payout conditions without changing your market exposure, which is not permitted under Sections 13.7.7 and 18.3(d) of our Terms and Conditions. As set out in Section 19.2, no refund applies to this account
+
+What you can do next
+
+If you believe this was decided in error, or you want the reason explained further, contact us at support@mubite.com and we will look at your case again. You can also start a new challenge from your dashboard at any time.
+
+The Mubite Team</pre></details></div></li></ol></section>
+
+<section><h2>Why I disagree</h2><p class="tldr"><b>TL;DR</b> No rule forbids what I did, they had already ruled on these exact trades, and by their logic ordinary risk management is manipulation too.</p>
+<details class="more"><summary>Read more</summary><ul class="view">
+<li><b>No rule prohibits it.</b> Mubite's terms have no rule against closing and reopening a position. These were ordinary market orders with real fees.</li>
+<li><b>They had already ruled on these trades.</b> On 29 November they reviewed the same trades, kept the account funded and promised the payout once the score passed. I switched everything off that day. The account was failed only after I openly explained why the routines existed.</li>
+<li><b>The grounds kept changing.</b> 18.6.2, then 13.7.7 and 18.6.2, then after my appeal 13.2 and 18.3(d), which give Mubite broad discretion.</li>
+<li><b>By this logic, risk management is a violation too.</b> The final email bans any action "intended to influence how profitable days, the Funded Score or other payout conditions are recorded". Closing early because the day is close to the daily loss limit also shapes the day's result. The terms don't say where the line is, so any decision can be called manipulation after the fact.</li>
+</ul></details></section>
+
+<section><h2>What I got for the challenge</h2><p class="tldr">$0 and a set of certificates: top 1% of traders on 8 days, 2 weeks and the whole of November.</p>
+<details class="more"><summary>Read more</summary><p>Plus one week in the top 3%. The withdrawal certificate stays locked.</p><figure class="shot"><img src="img/04_badges.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/04_badges.png</code></div><figcaption>All performance certificates, 2–30 Nov</figcaption></figure><figure class="shot"><img src="img/07_badges_closeup.png" alt="" onerror="this.parentNode.classList.add('missing');this.remove()"><div class="ph">Screenshot: <code>img/07_badges_closeup.png</code></div><figcaption>Top 1% of the month next to the locked withdrawal certificate</figcaption></figure></details></section>
+
+<section><h2>Lesson</h2><p class="tldr">Work only with prop firms that have a solid reputation for actually paying out.</p>
+<details class="more"><summary>Read more</summary><p>Before buying, look for real payout reports from traders like you, especially bot traders. A young firm whose terms let it decide "at its sole discretion" can always find a clause after the fact.</p><p>I regret sending screenshots of my strategy code. Given how this review ended, I assume my strategy may end up in other people’s hands. Don’t send code before you know the firm pays.</p></details></section>
+
+<p class="note">The API key, account ID, staff names and parts of my strategy description are removed from the emails. Everything else is quoted as sent and received. Terms: mubite.com/terms-and-conditions (version of 20.10.2026).</p>
+</main></body></html>
